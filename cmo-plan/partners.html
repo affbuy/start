@@ -1,0 +1,785 @@
+<title>Маркетинг группы: план 90 дней</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky section nav over a single executive column; one teal accent reserved for VIP Mortgage */
+:root{
+  --bg:#F4F5F3; --surface:#FFFFFF; --surface-2:#ECEEEB; --line:#D8DCD7; --line-2:#C3C9C3;
+  --fg:#17201E; --muted:#5A6561; --faint:#7D8783;
+  --accent:#0B6B63; --accent-soft:#DDEFEC; --accent-ink:#FFFFFF;
+  --said:#33557D; --said-bg:#E2E9F2;
+  --prop:#5F449A; --prop-bg:#ECE6F6;
+  --unc:#875600; --unc-bg:#FAEED3;
+  --demo:#9E2257; --demo-bg:#F8E2EC;
+  --good:#1D7339; --good-bg:#E0F0E4;
+  --bad:#AD2A20; --bad-bg:#F8E3E0;
+  --font:"Golos Text",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111614; --surface:#191F1D; --surface-2:#212826; --line:#313936; --line-2:#3F4946;
+  --fg:#E6EBE9; --muted:#9BA6A2; --faint:#7C8784;
+  --accent:#4DBFB3; --accent-soft:#163A36; --accent-ink:#0D1A18;
+  --said:#9DBCE3; --said-bg:#1E2A3A; --prop:#C3AEF0; --prop-bg:#2A2340;
+  --unc:#E8B856; --unc-bg:#3A2D12; --demo:#F08DB8; --demo-bg:#3D1A2A;
+  --good:#7FD497; --good-bg:#16301E; --bad:#F2958C; --bad-bg:#3A1A17;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111614; --surface:#191F1D; --surface-2:#212826; --line:#313936; --line-2:#3F4946;
+  --fg:#E6EBE9; --muted:#9BA6A2; --faint:#7C8784;
+  --accent:#4DBFB3; --accent-soft:#163A36; --accent-ink:#0D1A18;
+  --said:#9DBCE3; --said-bg:#1E2A3A; --prop:#C3AEF0; --prop-bg:#2A2340;
+  --unc:#E8B856; --unc-bg:#3A2D12; --demo:#F08DB8; --demo-bg:#3D1A2A;
+  --good:#7FD497; --good-bg:#16301E; --bad:#F2958C; --bad-bg:#3A1A17;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:700;line-height:1.15}
+h2{font-size:1.45rem;font-weight:700}
+h3{font-size:1.02rem;font-weight:600}
+p{margin:0}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:500;font-size:.9rem;padding:6px 10px;border-radius:6px}
+.nav a:hover{background:var(--surface-2);color:var(--fg)}
+.nav .brand{color:var(--fg);font-weight:700;margin-right:8px;padding-left:0}
+
+section{padding-block:40px;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.sec-head p{max-width:62ch}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;line-height:1.6}
+.chip::before{font-family:var(--mono);font-weight:500}
+.c-said{color:var(--said);background:var(--said-bg)} .c-said::before{content:"◎"}
+.c-prop{color:var(--prop);background:var(--prop-bg)} .c-prop::before{content:"✎"}
+.c-unc{color:var(--unc);background:var(--unc-bg)} .c-unc::before{content:"?"}
+.c-demo{color:var(--demo);background:var(--demo-bg);outline:1px dashed var(--demo)} .c-demo::before{content:"◇"}
+.c-vip{color:var(--accent-ink);background:var(--accent)} .c-vip::before{content:"●"}
+.c-plain{color:var(--muted);background:var(--surface-2)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.82rem;color:var(--muted)}
+.legend span.item{display:inline-flex;gap:6px;align-items:center}
+
+/* hero */
+.hero{padding-block:36px 32px;background:var(--surface);border-bottom:1px solid var(--line)}
+.hero-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:14px}
+.hero .lead{font-size:1.08rem;max-width:64ch;margin-top:12px;color:var(--muted)}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.step{padding:16px 18px;position:relative;min-width:0;background:var(--surface)}
+.step+.step{border-left:1px solid var(--line)}
+.step .k{font-family:var(--mono);font-size:.75rem;color:var(--faint)}
+.step h3{margin-top:4px}
+.step p{font-size:.88rem;color:var(--muted);margin-top:4px}
+.step.vip{background:var(--accent-soft)}
+.step.vip .k{color:var(--accent)}
+@media (max-width:820px){.path{grid-template-columns:1fr 1fr}.step:nth-child(3){border-left:0}.step:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:480px){.path{grid-template-columns:1fr}.step+.step{border-left:0;border-top:1px solid var(--line)}}
+
+.month1{margin-top:28px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start}
+.month1 .qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.q{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg);min-width:0}
+.q b{display:block;font-size:.92rem}
+.q span{font-size:.86rem;color:var(--muted)}
+@media (max-width:820px){.month1{grid-template-columns:1fr}.month1 .qs{grid-template-columns:1fr}}
+
+/* scope */
+.scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.scope .box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;min-width:0}
+.scope ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;font-size:.92rem}
+.scope .no li::marker{content:"✕  ";color:var(--bad)}
+.scope .yes li::marker{content:"✓  ";color:var(--good)}
+.scope .who li::marker{content:"→  ";color:var(--muted)}
+@media (max-width:900px){.scope{grid-template-columns:1fr}}
+
+/* map */
+.map{display:grid;gap:0;justify-items:center}
+.partners{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:16px;justify-content:center;width:100%}
+.pnode{background:var(--surface);border:1.5px solid var(--fg);border-radius:var(--r);padding:12px 16px;min-width:0}
+.pnode .role{font-size:.85rem;color:var(--muted)}
+.vline{width:2px;height:26px;background:var(--line-2)}
+.hub{background:var(--fg);color:var(--bg);border-radius:var(--r);padding:12px 18px;text-align:center;max-width:560px;width:100%}
+.hub .eyebrow{color:var(--bg);opacity:.75}
+.hub p{font-size:.88rem;opacity:.85;margin-top:2px}
+.rail{width:100%;height:2px;background:var(--line-2);margin-top:0}
+.dirs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;width:100%;margin-top:0}
+.dir{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.dir::before{content:"";position:absolute;top:-14px;left:50%;width:2px;height:14px;background:var(--line-2)}
+.dir.init{border-style:dashed;background:transparent}
+.dir.vip{border:2px solid var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.dir h3{font-size:.98rem}
+.dir .what{font-size:.86rem;color:var(--muted)}
+.dir .stage{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:.84rem}
+.dir .stage b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);font-weight:600}
+.dir .chips{display:flex;flex-wrap:wrap;gap:4px}
+.dirs-wrap{width:100%;padding-top:14px}
+@media (max-width:1000px){.dirs{grid-template-columns:repeat(2,minmax(0,1fr))}.dir::before{display:none}.rail{display:none}}
+@media (max-width:520px){.dirs{grid-template-columns:1fr}.partners{grid-template-columns:1fr}}
+.aside-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px;width:100%}
+.aside{border:1px dashed var(--line-2);border-radius:var(--r);padding:14px 16px;font-size:.9rem;min-width:0}
+.aside h3{font-size:.95rem;margin-bottom:4px}
+@media (max-width:720px){.aside-row{grid-template-columns:1fr}}
+.note{font-size:.84rem;color:var(--muted);margin-top:16px;max-width:80ch}
+
+/* timeline */
+.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--surface-2);border-radius:10px}
+.tab{border:0;background:transparent;padding:8px 14px;border-radius:7px;cursor:pointer;font-weight:600;font-size:.9rem;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.gantt{margin-top:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow-x:auto}
+.gantt table{border-collapse:collapse;width:100%;min-width:640px}
+.gantt th,.gantt td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:.88rem;vertical-align:middle}
+.gantt tr:last-child td{border-bottom:0}
+.gantt thead th{font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;cursor:pointer}
+.gantt thead th.on{color:var(--fg);background:var(--surface-2)}
+.gantt td.lane{width:30%;font-weight:600}
+.gantt td.lane small{display:block;font-weight:400;color:var(--muted)}
+.bar{height:22px;border-radius:5px;background:var(--surface-2);border:1px solid var(--line-2);font-size:.75rem;display:flex;align-items:center;padding:0 8px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.bar.vip{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.bar.vip-soft{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.bar.dec{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.bar.dim{opacity:.35}
+.stage-detail{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;margin-top:18px}
+@media (max-width:900px){.stage-detail{grid-template-columns:1fr}}
+.acts{display:grid;gap:10px}
+.act{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 150px;gap:14px;min-width:0}
+.act.vip{border-left:3px solid var(--accent)}
+.act .lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);font-weight:600;display:block;margin-bottom:2px}
+.act p{font-size:.9rem}
+.act .track{font-size:.74rem;font-weight:600;color:var(--muted);margin-bottom:4px}
+.act.vip .track{color:var(--accent)}
+@media (max-width:720px){.act{grid-template-columns:1fr;gap:8px}}
+.gate{background:var(--fg);color:var(--bg);border-radius:var(--r);padding:16px 18px;align-self:start}
+.gate .eyebrow{color:var(--bg);opacity:.7}
+.gate ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;font-size:.9rem}
+.gate .chip{margin-top:10px}
+.gate .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.gate .tri span{border:1px solid currentColor;border-radius:6px;text-align:center;padding:6px 4px;font-size:.8rem;font-weight:600;opacity:.95}
+
+/* dashboard */
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.ctl{display:grid;gap:4px;min-width:0}
+.ctl label{font-size:.74rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.ctl select{padding:8px 10px;border:1px solid var(--line-2);border-radius:7px;background:var(--bg);min-width:180px;max-width:100%}
+.toggle{display:inline-flex;align-items:center;gap:10px;cursor:pointer;padding:8px 12px;border:1px dashed var(--demo);border-radius:8px;color:var(--demo);font-weight:600;font-size:.88rem;margin-left:auto;background:transparent}
+.toggle .sw{width:34px;height:20px;border-radius:999px;background:var(--line-2);position:relative;transition:background .15s}
+.toggle .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--surface);transition:transform .15s}
+.toggle[aria-pressed="true"]{background:var(--demo-bg)}
+.toggle[aria-pressed="true"] .sw{background:var(--demo)}
+.toggle[aria-pressed="true"] .sw::after{transform:translateX(14px)}
+@media (max-width:600px){.toggle{margin-left:0}.ctl,.ctl select{width:100%}}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:14px 0;font-size:.85rem;color:var(--muted)}
+.meter{display:inline-flex;align-items:center;gap:8px}
+.meter i{display:block;width:120px;height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.meter i b{display:block;height:100%;background:var(--fg)}
+.demo-banner{border:1px dashed var(--demo);background:var(--demo-bg);color:var(--demo);border-radius:8px;padding:8px 12px;font-size:.86rem;font-weight:500;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.kpi .t{font-size:.8rem;color:var(--muted);font-weight:500}
+.kpi .v{font-family:var(--mono);font-size:1.45rem;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.3}
+.kpi .s{font-size:.76rem;color:var(--faint)}
+.kpi.nodata .v{font-family:var(--font);font-size:.95rem;font-weight:600;color:var(--unc)}
+.kpi.na .v{font-family:var(--font);font-size:.9rem;font-weight:500;color:var(--faint)}
+.kpi.demo{border-style:dashed;border-color:var(--demo)}
+.kpi.money{border-color:var(--accent)}
+.dash-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media (max-width:900px){.dash-grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.panel h3{margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.funnel{display:grid;gap:4px}
+.frow{display:grid;grid-template-columns:150px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:.86rem}
+.frow .nm{color:var(--fg);min-width:0}
+.frow .track{height:22px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.frow .fill{height:100%;background:var(--fg);opacity:.82;border-radius:4px}
+.frow.vip .fill{background:var(--accent);opacity:1}
+.frow.money .fill{background:repeating-linear-gradient(135deg,var(--accent) 0 6px,var(--accent-soft) 6px 10px)}
+.frow .ct{font-family:var(--mono);text-align:right}
+.conv{display:block;margin-left:160px;font-size:.74rem;color:var(--muted);font-family:var(--mono);padding-left:4px}
+.conv.low{color:var(--bad)}
+.split-line{border-top:2px dashed var(--accent);margin:8px 0 4px;font-size:.74rem;color:var(--accent);font-weight:600;padding-top:4px}
+@media (max-width:520px){.frow{grid-template-columns:110px minmax(0,1fr) 40px}.conv{margin-left:120px}}
+.empty{border:1px dashed var(--line-2);border-radius:8px;padding:18px;color:var(--muted);font-size:.9rem;display:grid;gap:6px;background:var(--bg)}
+.empty b{color:var(--fg)}
+.bars{display:grid;gap:8px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:8px;font-size:.84rem}
+.brow .track{grid-column:1/3;height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+.brow .track i{display:block;height:100%;background:var(--muted)}
+.tbl{overflow-x:auto;margin-top:4px}
+.tbl table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:560px}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.tbl td.n{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.tbl th.n{text-align:right}
+.tbl tr.paid td:first-child{border-left:3px solid var(--accent)}
+.nd{color:var(--unc);font-weight:600;white-space:nowrap}
+.mt{margin-top:14px}
+
+/* decisions */
+.dfilters{display:flex;flex-wrap:wrap;gap:6px}
+.dfilters button{border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:.85rem;font-weight:500}
+.dfilters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+@media (max-width:760px){.cards{grid-template-columns:1fr}}
+.dcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px;min-width:0;border-top:4px solid var(--muted)}
+.dcard.grow{border-top-color:var(--good)} .dcard.check{border-top-color:var(--unc)} .dcard.stop{border-top-color:var(--bad)}
+.dcard .top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.verdict{font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.grow .verdict{color:var(--good)} .check .verdict{color:var(--unc)} .stop .verdict{color:var(--bad)}
+.dcard dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 10px;margin:0;font-size:.88rem}
+.dcard dt{color:var(--muted)} .dcard dd{margin:0}
+.dform{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.dform summary{cursor:pointer;font-weight:600}
+.dform .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.dform .grid .wide{grid-column:span 3}
+.dform input,.dform select,.dform textarea{width:100%;padding:8px 10px;border:1px solid var(--line-2);border-radius:7px;background:var(--bg)}
+.dform label{font-size:.76rem;font-weight:600;color:var(--muted);display:grid;gap:4px}
+.btn{border:0;background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:7px;font-weight:600;cursor:pointer}
+@media (max-width:700px){.dform .grid{grid-template-columns:1fr}.dform .grid .wide{grid-column:auto}}
+
+/* footer */
+.need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.need div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:.9rem;min-width:0}
+.need ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+@media (max-width:860px){.need{grid-template-columns:1fr}}
+footer{padding-block:24px 40px;font-size:.82rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<nav class="nav" aria-label="Разделы">
+  <div class="wrap">
+    <a class="brand" href="#top">План маркетинга группы</a>
+    <a href="#map">Карта</a>
+    <a href="#scope">Границы</a>
+    <a href="#plan">90 дней</a>
+    <a href="#dash">Дашборды</a>
+    <a href="#log">Журнал решений</a>
+    <a href="#data">Что нужно</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="eyebrow">Проект для обсуждения · Дубай · 26 ноября 2026</span>
+      <span class="chip c-prop">Предложение</span>
+    </div>
+    <h1>Общая картина маркетинга и продаж по всем направлениям, затем один измеримый тест VIP Mortgage</h1>
+    <p class="lead">Первый месяц уходит на базовые дашборды и порядок в данных. Платное привлечение начинается только на VIP Mortgage и только после того, как зафиксирована исходная точка. Решение о масштабе принимается на цифрах третьего месяца.</p>
+
+    <div class="path" role="list">
+      <div class="step" role="listitem"><span class="k">Основа</span><h3>Маркетинг и продажи всех направлений</h3><p>Источники заявок, этапы, потери. Отдельно по каждому бизнесу.</p></div>
+      <div class="step" role="listitem"><span class="k">Месяц 1</span><h3>Базовые дашборды</h3><p>Страница на каждое направление, сводный экран, еженедельный разбор.</p></div>
+      <div class="step vip" role="listitem"><span class="k">Месяц 2</span><h3>Один тест VIP Mortgage</h3><p>Один платный канал, лимит траншами, отдельная когорта.</p></div>
+      <div class="step" role="listitem"><span class="k">Месяц 3</span><h3>Решение по масштабу</h3><p>Масштабировать, доработать или остановить.</p></div>
+    </div>
+
+    <div class="month1">
+      <div>
+        <p class="eyebrow">Через месяц у партнёров будет ответ</p>
+        <p class="muted" style="margin-top:6px;font-size:.9rem">Ответы строятся на данных, которые реально есть. Где данных нет, экран так и показывает.</p>
+      </div>
+      <div class="qs">
+        <div class="q"><b>Где приходят заявки?</b><span>Источники по каждому направлению отдельно: органика, агенты, рекомендации, реклама.</span></div>
+        <div class="q"><b>Где теряется конверсия?</b><span>Переходы между соседними этапами и причины потерь.</span></div>
+        <div class="q"><b>Что улучшать в первую очередь?</b><span>1–3 решения в неделю с ответственным и сроком.</span></div>
+        <div class="q"><b>Куда пока не увеличивать расходы?</b><span>Туда, где нет исходного замера или обработка не успевает за заявками.</span></div>
+      </div>
+    </div>
+
+    <div class="legend" style="margin-top:24px">
+      <span class="eyebrow">Обозначения</span>
+      <span class="item"><span class="chip c-said">Со слов Богдана</span> по итогам встреч, требует проверки</span>
+      <span class="item"><span class="chip c-prop">Предложение</span> не согласовано</span>
+      <span class="item"><span class="chip c-unc">Не подтверждено</span> нужны документы или данные</span>
+      <span class="item"><span class="chip c-demo">Демо</span> вымышленные цифры для показа формата</span>
+    </div>
+  </div>
+</header>
+
+<section id="map">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Карта</p>
+        <h2>Партнёры и направления</h2>
+      </div>
+      <p class="muted">Это карта маркетингового контура, не юридическая оргсхема. Юрлица, доли и связи владения не показаны: структура группы ещё оформляется.</p>
+    </div>
+
+    <div class="map">
+      <div class="partners">
+        <div class="pnode"><h3>Сергей Гульцов</h3><p class="role">Старший партнёр, инвестор</p></div>
+        <div class="pnode"><h3>Никита Матвеев</h3><p class="role">Операционный партнёр</p></div>
+      </div>
+      <div class="vline" aria-hidden="true"></div>
+      <div class="hub">
+        <p class="eyebrow">Общий маркетинговый контур</p>
+        <h3>Сквозная аналитика · еженедельный разбор · решения в утверждённом лимите</h3>
+        <p>Ведёт внутренний CMO. Условия и бюджет утверждают оба партнёра.</p>
+      </div>
+      <div class="vline" aria-hidden="true"></div>
+      <div class="dirs-wrap">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="dirs" style="margin-top:14px">
+          <article class="dir vip">
+            <div class="chips"><span class="chip c-vip">Первый платный пилот</span></div>
+            <h3>Dubai Mortgage / VIP Mortgage</h3>
+            <p class="what">Основное направление в Дубае. Органика: 2–3 клиента в месяц, закрывают Никита и менеджеры.</p>
+            <div class="chips"><span class="chip c-said">Со слов Богдана</span><span class="chip c-unc">Не статистика VIP</span></div>
+            <p class="stage"><b>Первый этап</b>Сквозная аналитика по ипотеке. Платный тест только на VIP.</p>
+          </article>
+          <article class="dir">
+            <h3>Dubai Real Estate</h3>
+            <p class="what">10 брокеров и сейлз-директор, новая структура около месяца. Один офис с Mortgage.</p>
+            <div class="chips"><span class="chip c-said">Со слов Богдана</span></div>
+            <p class="stage"><b>Первый этап</b>Дашборд маркетинга и продаж. Без закупки трафика.</p>
+          </article>
+          <article class="dir">
+            <h3>Залоговые аукционы / активы в РФ</h3>
+            <p class="what">Российский контур. Показатели, структура и стадия не уточнены.</p>
+            <div class="chips"><span class="chip c-unc">Не подтверждено</span></div>
+            <p class="stage"><b>Первый этап</b>Карточка и дашборд по доступным данным. Без запуска.</p>
+          </article>
+          <article class="dir init">
+            <h3>Инвестплатформа</h3>
+            <p class="what">Намерение привлекать инвесторов в направления. Запуска нет.</p>
+            <div class="chips"><span class="chip c-unc">Не подтверждено</span></div>
+            <p class="stage"><b>Первый этап</b>Карточка инициативы. В рекламе не показывается до проверки продукта и разрешений.</p>
+          </article>
+          <article class="dir init">
+            <h3>Золото</h3>
+            <p class="what">Инвестиции в золото, цель: аффинажный завод и рост объёмов. Стадия и экономика не подтверждены.</p>
+            <div class="chips"><span class="chip c-unc">Не подтверждено</span></div>
+            <p class="stage"><b>Первый этап</b>Карточка инициативы и кандидаты на измерение. Без запуска.</p>
+          </article>
+        </div>
+      </div>
+      <div class="aside-row">
+        <div class="aside">
+          <h3>Связанные интересы инвестора</h3>
+          <p class="muted">Автомобили из Китая, строительство домов в РФ. Не подтверждено, что это операционные компании группы. В первый этап не входят.</p>
+        </div>
+        <div class="aside">
+          <h3>Будущая опция: отдельная маркетинговая компания</h3>
+          <p class="muted">Выделить функцию и продавать услуги внешним клиентам. Не часть запуска; финансирование, клиенты, команда и налоговая сторона обсуждаются отдельно.</p>
+        </div>
+      </div>
+    </div>
+    <p class="note">Легенда карты: сплошная рамка — действующее направление, пунктир — инициатива без подтверждённого запуска, бирюзовая рамка — первый платный пилот.</p>
+  </div>
+</section>
+
+<section id="scope">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Границы первого этапа</p><h2>Что входит, что нет и кто за что отвечает</h2></div>
+    </div>
+    <div class="scope">
+      <div class="box yes">
+        <h3>Входит</h3>
+        <ul>
+          <li>Маркетинг и продажи всех направлений по доступным данным</li>
+          <li>Источники заявок, этапы, конверсии, причины потерь</li>
+          <li>По VIP Mortgage: рекламный расход, стоимость привлечения и комиссия по конкретным сделкам как часть воронки</li>
+          <li>Еженедельный разбор с решениями</li>
+        </ul>
+      </div>
+      <div class="box no">
+        <h3>Не входит</h3>
+        <ul>
+          <li>Общий финансовый аудит, все доходы и расходы, казначейство, групповой P&amp;L</li>
+          <li>Закупка трафика на недвижимость на старте</li>
+          <li>Запуск инвестплатформы, золота, аукционов</li>
+          <li>Реклама с параметрами финансирования до проверки письменных условий банка</li>
+        </ul>
+      </div>
+      <div class="box who">
+        <h3>Роли</h3>
+        <ul>
+          <li><b>Партнёры</b> утверждают стартовый лимит, транши и расширение мандата</li>
+          <li><b>CMO</b> ведёт привлечение, измерение и решения в утверждённом лимите, может остановить тест</li>
+          <li><b>Ипотечный руководитель</b> отвечает за обработку и движение клиентов</li>
+          <li>Данные и доступы остаются в системах компании</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">90 дней</p><h2>Три этапа с условиями перехода</h2></div>
+      <div class="tabs" role="tablist" aria-label="Этап">
+        <button class="tab" role="tab" id="tab-1" aria-selected="true" data-m="1">Месяц 1 · база</button>
+        <button class="tab" role="tab" id="tab-2" aria-selected="false" data-m="2">Месяц 2 · тест VIP</button>
+        <button class="tab" role="tab" id="tab-3" aria-selected="false" data-m="3">Месяц 3 · решение</button>
+      </div>
+    </div>
+
+    <div class="gantt">
+      <table>
+        <thead><tr><th>Поток работ</th><th data-m="1">Месяц 1</th><th data-m="2">Месяц 2</th><th data-m="3">Месяц 3</th></tr></thead>
+        <tbody>
+          <tr><td class="lane">Дашборды по направлениям<small>все направления</small></td><td><div class="bar">сборка и запуск</div></td><td><div class="bar">поддержка</div></td><td><div class="bar">поддержка</div></td></tr>
+          <tr><td class="lane">Еженедельный разбор<small>изменение → решение → срок</small></td><td><div class="bar">каждую неделю</div></td><td><div class="bar">каждую неделю</div></td><td><div class="bar">каждую неделю</div></td></tr>
+          <tr><td class="lane">Подготовка VIP<small>параллельно с дашбордами</small></td><td><div class="bar vip-soft">CRM, база, разбор сделок</div></td><td></td><td></td></tr>
+          <tr><td class="lane">Платный тест VIP<small>после исходного замера</small></td><td></td><td><div class="bar vip">транш 1 → проверка → транш 2</div></td><td><div class="bar vip-soft">созревание когорты</div></td></tr>
+          <tr><td class="lane">Решение по масштабу</td><td></td><td></td><td><div class="bar dec">масштабировать / доработать / остановить</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="stage-detail">
+      <div class="acts" id="acts"></div>
+      <aside class="gate" id="gate"></aside>
+    </div>
+  </div>
+</section>
+
+<section id="dash">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Прототип дашбордов</p><h2>Страницы направлений и сводный экран</h2></div>
+      <p class="muted">По умолчанию цифр нет: подключения к CRM пока нет. Экран показывает, какие данные нужны, откуда и кто их обновляет. Переключатель «Демо-данные» включает вымышленный пример, чтобы увидеть формат.</p>
+    </div>
+
+    <div class="controls">
+      <div class="ctl"><label for="f-dir">Направление</label>
+        <select id="f-dir">
+          <option value="all">Сводный экран группы</option>
+          <option value="vip" selected>VIP Mortgage</option>
+          <option value="mortgage">Dubai Mortgage (обычная)</option>
+          <option value="re">Dubai Real Estate</option>
+          <option value="auctions">Залоговые аукционы / активы РФ</option>
+          <option value="gold">Золото</option>
+          <option value="invest">Инвестплатформа</option>
+        </select></div>
+      <div class="ctl"><label for="f-per">Период</label>
+        <select id="f-per">
+          <option value="1">Месяц 1</option>
+          <option value="2">Месяц 2</option>
+          <option value="3">Месяц 3</option>
+          <option value="all" selected>Все 90 дней</option>
+        </select></div>
+      <div class="ctl"><label for="f-src">Источник</label>
+        <select id="f-src"></select></div>
+      <button class="toggle" id="f-demo" aria-pressed="false" type="button"><span class="sw" aria-hidden="true"></span>Демо-данные</button>
+    </div>
+
+    <div id="dash-out"></div>
+  </div>
+</section>
+
+<section id="log">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Журнал решений</p><h2>Формат еженедельного разбора</h2></div>
+      <p class="muted">Карточки ниже показывают формат записи. Это примеры, не рекомендации: решения принимаются на реальных данных на разборе.</p>
+    </div>
+    <div class="dfilters" id="dfilters">
+      <button type="button" data-f="all" aria-pressed="true">Все</button>
+      <button type="button" data-f="grow" aria-pressed="false">Увеличить</button>
+      <button type="button" data-f="check" aria-pressed="false">Проверить</button>
+      <button type="button" data-f="stop" aria-pressed="false">Остановить</button>
+    </div>
+    <div class="cards" id="cards"></div>
+    <details class="dform">
+      <summary>Добавить запись разбора</summary>
+      <form id="dform">
+        <div class="grid">
+          <label>Решение<select id="d-type"><option value="grow">Увеличить</option><option value="check" selected>Проверить</option><option value="stop">Остановить</option></select></label>
+          <label>Направление<select id="d-dir"><option>VIP Mortgage</option><option>Dubai Mortgage</option><option>Dubai Real Estate</option><option>Залоговые аукционы</option><option>Золото</option><option>Инвестплатформа</option></select></label>
+          <label>Срок<input id="d-due" type="text" placeholder="напр. к разбору 12.12"></label>
+          <label class="wide">Что изменилось<input id="d-change" type="text" required></label>
+          <label class="wide">Причина или гипотеза<input id="d-why" type="text" required></label>
+          <label class="wide">Решение<input id="d-what" type="text" required></label>
+          <label>Ответственный<input id="d-owner" type="text" required></label>
+        </div>
+        <p class="muted" style="font-size:.8rem;margin:10px 0">Запись хранится только в этом браузере.</p>
+        <button class="btn" type="submit">Добавить в журнал</button>
+      </form>
+    </details>
+  </div>
+</section>
+
+<section id="data">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Чтобы дашборд стал рабочим</p><h2>Что нужно от команды</h2></div></div>
+    <div class="need">
+      <div><h3>Доступы на чтение</h3><ul><li>CRM ипотеки и недвижимости: заявки, стадии, источники, ответственные</li><li>Рекламные кабинеты (когда появятся)</li><li>Подтверждение выдачи и поступления комиссии по сделкам VIP</li></ul></div>
+      <div><h3>Поля, которые начать заполнять</h3><ul><li>Источник заявки (обязательное поле)</li><li>Дата перехода между стадиями</li><li>Время первого ответа</li><li>Причина отказа из справочника</li></ul></div>
+      <div><h3>Решения партнёров</h3><ul><li>Платный канал для теста VIP</li><li>Стартовый лимит и критерии второго транша</li><li>Правило атрибуции для клиентов, уже бывших в CRM</li><li>Ответственные за данные по аукционам, золоту, инвестплатформе</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Проект для обсуждения. Цифры с пометкой «Демо» вымышлены. Параметры финансирования VIP не являются гарантией и не используются в рекламе до проверки письменных условий банка.</div>
+</footer>
+
+<script>
+(function(){
+const fmt = n => new Intl.NumberFormat('ru-RU').format(Math.round(n));
+const pct = (a,b) => b>0 ? Math.round(a/b*100)+'%' : '—';
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- 90 days ---------- */
+const STAGES = {
+ 1:{acts:[
+  {t:'Дашборды',a:'Собрать страницу по каждому направлению и один сводный экран для Никиты и Сергея. Пропуски помечать «Нет данных» с источником и ответственным.',r:'Страницы направлений и сводный экран',o:'CMO; данные — руководители направлений'},
+  {t:'Дашборды',a:'Сквозная аналитика: источники заявок, стоимость привлечения там, где есть реклама, конверсия между этапами, где теряются заявки. У каждого бизнеса своя воронка.',r:'Карта потерь по каждому направлению',o:'CMO'},
+  {t:'Разбор',a:'Запустить еженедельный разбор: изменение → причина/гипотеза → решение → ответственный → срок.',r:'Журнал решений, 1–3 решения в неделю',o:'Ведёт CMO, участвуют руководители направлений'},
+  {t:'VIP · подготовка',vip:1,a:'Разобрать выигранные и потерянные сделки VIP. Оценить обработку, квалификацию и время до выдачи.',r:'Список узких мест до запуска рекламы',o:'CMO + ипотечный руководитель'},
+  {t:'VIP · подготовка',vip:1,a:'Зафиксировать органическую базу до теста. Объём со встреч (2–3 клиента в месяц) проверить по CRM, а не принимать за статистику.',r:'Исходная точка для сравнения когорт',o:'CMO'},
+  {t:'VIP · подготовка',vip:1,a:'Настроить в CRM источники, ответственных, причины отказа и стадии до фактически полученной комиссии.',r:'Воронка VIP, которую можно измерять',o:'Ипотечный руководитель; настройка — CMO'}
+ ],gate:{h:'Переход к тесту',items:['Стадии VIP в CRM настроены и заполняются','Органическая база зафиксирована','Платный канал и правило атрибуции согласованы','Стартовый лимит утверждён партнёрами'],chip:'Без исходного замера реклама не запускается'}},
+ 2:{acts:[
+  {t:'VIP · тест',vip:1,a:'Один платный канал. Выбор канала не утверждён.',r:'Платная когорта, отделённая от органики',o:'CMO в утверждённом лимите'},
+  {t:'VIP · тест',vip:1,a:'Рабочая опция лимита: 30 000 AED, первый транш 10 000 AED. Остальные 20 000 AED — после проверки качества заявок, скорости обработки и прохождения клиентов до разбора документов.',r:'Решение по второму траншу',o:'Партнёры утверждают транши',prop:1},
+  {t:'VIP · тест',vip:1,a:'Если критерии не выполнены, тест останавливается и разбирается причина. Число выдач заранее не обещается.',r:'Остановка без лишних расходов',o:'CMO'},
+  {t:'Отчётность',a:'Отдельно показывать органику, агентов, внутренние рекомендации и платную когорту. Клиент, уже бывший в CRM, не приписывается рекламе без заранее согласованного правила.',r:'Чистое сравнение когорт',o:'CMO'},
+  {t:'Обработка',a:'Скорость первого ответа и квалификация платных заявок разбираются на еженедельной встрече.',r:'Решения по обработке',o:'Ипотечный руководитель'}
+ ],gate:{h:'Переход к решению',items:['Платная когорта дошла до разбора документов','По каждой стадии есть данные и даты','Органика и платная когорта посчитаны раздельно'],chip:'Лимит 30 000 AED — предложение, не согласованный бюджет'}},
+ 3:{acts:[
+  {t:'Отчёт',vip:1,a:'Расходы, подходящие заявки, разбор документов, подачи, одобрения, выдачи и полученные комиссии.',r:'Полная картина когорты',o:'CMO'},
+  {t:'Отчёт',vip:1,a:'Если когорта не созрела, показать промежуточные стадии и дни с момента заявки. Деньги — только факт поступления, без прогноза.',r:'Честная оценка незрелой когорты',o:'CMO'},
+  {t:'Решение',a:'Масштабировать, доработать или остановить VIP-тест.',r:'Решение партнёров по VIP',o:'Партнёры, по предложению CMO'},
+  {t:'Другие направления',a:'Недвижимость и другие запуски выносятся в отдельное решение по объёму и условиям.',r:'Отдельный план, если решено запускать',o:'Партнёры'}
+ ],gate:{h:'Решение',items:['Сравнение платной когорты с органической базой','Стоимость подходящей заявки и прохождение по стадиям','Выдано банком и комиссия получена — отдельно'],tri:1}}
+};
+function renderStage(m){
+  const s = STAGES[m];
+  document.getElementById('acts').innerHTML = s.acts.map(x=>`
+   <div class="act${x.vip?' vip':''}">
+     <div><div class="track">${esc(x.t)}${x.prop?' <span class="chip c-prop">Предложение</span>':''}</div><span class="lbl">Действие</span><p>${esc(x.a)}</p></div>
+     <div><span class="lbl">Результат</span><p>${esc(x.r)}</p></div>
+     <div><span class="lbl">Отвечает</span><p>${esc(x.o)}</p></div>
+   </div>`).join('');
+  document.getElementById('gate').innerHTML = `<p class="eyebrow">Условие перехода</p><h3 style="margin-top:4px">${s.gate.h}</h3><ul>${s.gate.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${s.gate.tri?'<div class="tri"><span>Масштабировать</span><span>Доработать</span><span>Остановить</span></div>':''}${s.gate.chip?`<span class="chip c-prop">${esc(s.gate.chip)}</span>`:''}`;
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected', b.dataset.m==m));
+  document.querySelectorAll('.gantt th[data-m]').forEach(th=>th.classList.toggle('on', th.dataset.m==m));
+  document.querySelectorAll('.gantt tbody tr').forEach(tr=>tr.querySelectorAll('td').forEach((td,i)=>{ if(i>0){const b=td.querySelector('.bar'); if(b) b.classList.toggle('dim', i!=m);} }));
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>renderStage(+b.dataset.m)));
+document.querySelectorAll('.gantt th[data-m]').forEach(th=>th.addEventListener('click',()=>renderStage(+th.dataset.m)));
+renderStage(1);
+
+/* ---------- dashboards ---------- */
+const SRC = {organic:'Органика',agents:'Агенты',referral:'Внутренние рекомендации',paid:'Платная когорта'};
+const DIRS = {
+ vip:{name:'VIP Mortgage',vip:1,stages:['Заявка','Квалифицирована','Документы на разборе','Подача в банк','Одобрение банка','Выдано банком','Комиссия получена'],next:2,deal:5,money:6,sources:['organic','agents','referral','paid'],owner:'Ипотечный руководитель',dealName:'выдано банком'},
+ mortgage:{name:'Dubai Mortgage (обычная)',stages:['Заявка','Квалифицирована','Подача в банк','Одобрение банка','Выдано банком','Комиссия получена'],next:2,deal:4,money:5,sources:['organic','agents','referral'],owner:'Ипотечный руководитель',dealName:'выдано банком'},
+ re:{name:'Dubai Real Estate',stages:['Заявка','Квалифицирована','Встреча / показ','Оффер / бронь','Сделка','Комиссия получена'],next:2,deal:4,money:5,sources:['organic','agents','referral'],owner:'Сейлз-директор',dealName:'сделка'},
+ auctions:{name:'Залоговые аукционы / активы РФ',stages:null,owner:'уточнить у Никиты Матвеева'},
+ gold:{name:'Золото',stages:null,init:1,owner:'не назначен'},
+ invest:{name:'Инвестплатформа',stages:null,init:1,owner:'не назначен'}
+};
+/* DEMO: fictional numbers, only shown when the demo toggle is on */
+const DEMO = {
+ vip:{organic:[[12,7,5,4,3,2,2],[11,6,4,3,2,2,1],[13,8,5,3,2,1,0]],agents:[[5,4,3,2,2,1,1],[6,4,2,2,1,1,0],[4,3,2,1,0,0,0]],referral:[[3,2,1,1,1,0,0],[2,2,1,1,0,0,0],[3,2,1,0,0,0,0]],paid:[[0,0,0,0,0,0,0],[48,16,7,3,1,0,0],[55,21,9,5,2,1,0]]},
+ mortgage:{organic:[[20,12,8,6,5,4],[18,11,7,5,4,3],[22,13,8,6,4,2]],agents:[[8,5,3,2,2,2],[9,6,4,3,2,1],[7,4,3,2,1,0]],referral:[[4,3,2,1,1,1],[3,2,1,1,1,0],[5,3,2,1,0,0]]},
+ re:{organic:[[40,18,10,4,2,1],[36,16,9,5,2,2],[44,20,11,5,3,1]],agents:[[10,6,4,2,1,1],[12,7,4,2,1,0],[9,5,3,1,1,0]],referral:[[8,6,4,2,1,1],[7,5,3,2,1,1],[9,6,4,2,1,0]]}
+};
+const SPEND = {vip:{paid:[0,10000,20000]}};
+const FRT = {vip:{organic:3.5,agents:2,referral:1.5,paid:[0,6.2,2.8]},mortgage:{organic:4,agents:2.5,referral:2},re:{organic:5.5,agents:3,referral:2}};
+const LOSS = {
+ vip:[['Не проходит по профилю банка',14],['Нет ответа после первого контакта',11],['Не готов пакет документов',7],['Неподходящий объект',4],['Выбрал другого брокера',3]],
+ mortgage:[['Не проходит по профилю банка',9],['Нет ответа после первого контакта',8],['Выбрал другого брокера',5],['Отложил покупку',4]],
+ re:[['Нет ответа после первого контакта',22],['Бюджет не совпал с объектами',15],['Отложил покупку',9],['Купил через другое агентство',6]]
+};
+const GAPS_FUNNEL = [
+ ['Заявки по источникам','CRM','Поле «источник» при создании заявки, обязательное','Менеджер, принявший заявку'],
+ ['Квалификация','CRM','Статус и критерий квалификации','Менеджер'],
+ ['Стадии воронки','CRM','Дата перехода между стадиями','Ответственный по сделке'],
+ ['Срок первого ответа','CRM','Время создания заявки и первого контакта','Менеджер / автоматически'],
+ ['Причины потерь','CRM','Причина отказа из справочника','Менеджер'],
+ ['Расход рекламы, CPL','Рекламный кабинет','Расход по кампании за период (только при запуске рекламы)','CMO']
+];
+const GAPS_EXTRA = {
+ vip:[['Выдано банком','CRM + письмо банка','Дата и сумма выдачи по сделке','Ипотечный руководитель'],['Комиссия получена','Подтверждение поступления по сделке','Дата и сумма поступления по конкретной сделке','Ответственный за расчёты по сделке']],
+ mortgage:[['Выдано банком','CRM + письмо банка','Дата выдачи','Ипотечный руководитель'],['Комиссия получена','Подтверждение поступления по сделке','Дата поступления по сделке','Ответственный за расчёты по сделке']],
+ re:[['Комиссия получена','Подтверждение поступления по сделке','Дата поступления брокерской комиссии','Сейлз-директор']]
+};
+const GAPS_INIT = [
+ ['Стадия направления','Руководитель направления','Описать текущую стадию и ближайший шаг','Ответственный за данные'],
+ ['Этапы воронки','Руководитель направления','Определить этапы на 1-й неделе','CMO + руководитель'],
+ ['Источники интереса / заявок','Таблица или CRM','Откуда приходят обращения, если они есть','Ответственный за данные'],
+ ['Какие показатели уже ведутся','Существующие файлы','Перечень и формат','Ответственный за данные']
+];
+
+const st = {dir:'vip',per:'all',src:'all',demo:false};
+const $dir=document.getElementById('f-dir'),$per=document.getElementById('f-per'),$src=document.getElementById('f-src'),$demo=document.getElementById('f-demo'),$out=document.getElementById('dash-out');
+try{const s=JSON.parse(localStorage.getItem('cmo-dash')||'{}'); Object.assign(st,s);}catch(e){}
+$dir.value=st.dir; $per.value=st.per; $demo.setAttribute('aria-pressed',st.demo);
+
+function months(){ return st.per==='all'?[0,1,2]:[+st.per-1]; }
+function counts(dir,src){
+  const d=DEMO[dir]; const L=DIRS[dir].stages.length; const out=Array(L).fill(0);
+  const srcs = src==='all'?Object.keys(d):[src];
+  srcs.forEach(s=>{ if(!d[s]) return; months().forEach(m=>d[s][m].forEach((v,i)=>out[i]+=v)); });
+  return out;
+}
+function spend(dir,src){ if(src!=='all'&&src!=='paid') return 0; const sp=SPEND[dir]&&SPEND[dir].paid; if(!sp) return 0; return months().reduce((a,m)=>a+sp[m],0); }
+function frt(dir,src){
+  const f=FRT[dir]; const srcs=src==='all'?Object.keys(DEMO[dir]):[src]; let w=0,t=0;
+  srcs.forEach(s=>months().forEach(m=>{ const n=DEMO[dir][s][m][0]; if(!n) return; const h=Array.isArray(f[s])?f[s][m]:f[s]; w+=n; t+=n*h; }));
+  return w? t/w : null;
+}
+function fillSources(){
+  const D=DIRS[st.dir]; let opts=[['all','Все источники']];
+  if(D&&D.stages) D.sources.forEach(s=>opts.push([s,SRC[s]]));
+  $src.innerHTML=opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');
+  if(!opts.some(o=>o[0]===st.src)) st.src='all';
+  $src.value=st.src; $src.disabled = !(D&&D.stages);
+}
+function kpi(t,v,s,cls){return `<div class="kpi ${cls||''}"><span class="t">${t}</span><span class="v">${v}</span><span class="s">${s||''}</span></div>`;}
+
+function gapsTable(dir){
+  const D=DIRS[dir]; const rows = D.stages? GAPS_FUNNEL.concat(GAPS_EXTRA[dir]||[]).filter(r=> dir==='vip' || !r[0].startsWith('Расход')) : GAPS_INIT;
+  return `<div class="panel mt"><h3>Что нужно начать фиксировать <span class="chip c-plain">${esc(D.name)}</span></h3>
+   <div class="tbl"><table><thead><tr><th>Показатель</th><th>Статус</th><th>Источник</th><th>Что фиксировать</th><th>Кто обновляет</th></tr></thead><tbody>
+   ${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="nd">${st.demo&&D.stages?'Демо':'Нет данных'}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}
+   </tbody></table></div></div>`;
+}
+
+function renderSummary(){
+  const keys=Object.keys(DIRS);
+  const demo=st.demo;
+  let html = demo?'<div class="demo-banner">◇ Демо-данные: вымышленные цифры для показа формата. Не использовать для решений.</div>':'';
+  html += `<div class="meta"><span>Дата обновления: <b>${demo?'демо-набор':'нет подключения к источникам'}</b></span><span>Период: ${$per.options[$per.selectedIndex].text}</span></div>`;
+  html += `<div class="panel"><h3>Сводный экран группы</h3><p class="muted" style="font-size:.86rem;margin-bottom:8px">Каждое направление считается в своих этапах. Строки не складываются в общую воронку: бизнесы несопоставимы.</p><div class="tbl"><table><thead><tr><th>Направление</th><th class="n">Заявки</th><th class="n">Квалифицированы</th><th>Что считается сделкой</th><th class="n">Сделки</th><th class="n">Заявка → сделка</th><th>Полнота данных</th></tr></thead><tbody>`;
+  keys.forEach(k=>{const D=DIRS[k];
+    if(!D.stages){ html+=`<tr><td>${esc(D.name)} ${D.init?'<span class="chip c-unc">Инициатива</span>':''}</td><td class="n nd">—</td><td class="n nd">—</td><td class="muted">этапы не определены</td><td class="n nd">—</td><td class="n">—</td><td class="nd">Нет данных</td></tr>`; return; }
+    if(!demo){ html+=`<tr${D.vip?' class="paid"':''}><td>${esc(D.name)}</td><td class="n nd">Нет данных</td><td class="n nd">Нет данных</td><td>${esc(D.dealName)}</td><td class="n nd">Нет данных</td><td class="n">—</td><td class="nd">0%</td></tr>`; return; }
+    const c=counts(k,'all'); html+=`<tr${D.vip?' class="paid"':''}><td>${esc(D.name)} <span class="chip c-demo">Демо</span></td><td class="n">${fmt(c[0])}</td><td class="n">${fmt(c[1])}</td><td>${esc(D.dealName)}</td><td class="n">${fmt(c[D.deal])}</td><td class="n">${pct(c[D.deal],c[0])}</td><td>демо</td></tr>`;
+  });
+  html += `</tbody></table></div></div>`;
+  html += `<div class="panel mt"><h3>Как пользоваться</h3><p class="muted" style="font-size:.9rem">Выберите направление в фильтре, чтобы открыть его страницу: воронку, источники, срок первого ответа и причины потерь. Направления без определённых этапов показывают карточку с пробелами в данных.</p></div>`;
+  $out.innerHTML=html;
+}
+
+function renderInit(D){
+  $out.innerHTML = `<div class="meta"><span>Дата обновления: <b>нет данных</b></span><span class="meter">Полнота <i><b style="width:0%"></b></i> 0 из ${GAPS_INIT.length}</span></div>
+   <div class="empty"><b>${esc(D.name)}: ${D.init?'инициатива без подтверждённого запуска':'этапы и показатели не уточнены'}</b>
+   <span>Дашборд строится по доступным данным. Демо-цифры для этого направления не показываются: формат воронки ещё не определён, а пример создал бы ложное впечатление о стадии.</span>
+   <span>Ответственный за данные: ${esc(D.owner)}.</span>
+   ${D.id==='invest'||D.init?'<span class="chip c-unc" style="justify-self:start">Не подтверждено · в рекламе не используется</span>':''}</div>` + gapsTable(st.dir);
+}
+
+function renderDir(){
+  const D=DIRS[st.dir]; D.id=st.dir;
+  if(!D.stages) return renderInit(D);
+  const demo=st.demo, src=st.src;
+  const totalMetrics = GAPS_FUNNEL.length + (GAPS_EXTRA[st.dir]||[]).length - (st.dir==='vip'?0:1);
+  let html='';
+  if(demo) html+='<div class="demo-banner">◇ Демо-данные: вымышленные цифры для показа формата. Не использовать для решений.</div>';
+  html+=`<div class="meta"><span>Дата обновления: <b>${demo?'демо-набор':'нет подключения к источникам'}</b></span><span class="meter">Полнота <i><b style="width:${demo?100:0}%"></b></i> ${demo?'демо':'0 из '+totalMetrics}</span><span>Источник: ${src==='all'?'все':esc(SRC[src])}</span></div>`;
+
+  if(!demo){
+    const T=(t,s)=>kpi(t,'Нет данных',s,'nodata');
+    html+=`<div class="kpis">${T('Заявки','CRM · поле «источник»')}${T('Квалифицированные','CRM · статус квалификации')}${T(esc(D.stages[D.next]),'CRM · дата стадии')}${T('Сделки: '+esc(D.dealName),'CRM')}
+      ${st.dir==='vip'?T('Расход рекламы','рекламный кабинет, после запуска')+T('CPL','только при наличии расхода и заявок'):kpi('Расход рекламы','Не применимо','закупка трафика не запускается','na')+kpi('CPL','Не применимо','нет рекламы','na')}
+      ${T('Срок первого ответа','CRM · время контакта')}${D.money?T(esc(D.stages[D.money]),'подтверждение поступления'):''}</div>`;
+    html+=`<div class="dash-grid"><div class="panel"><h3>Воронка: ${esc(D.name)}</h3><div class="empty"><b>Воронка появится после подключения CRM</b><span>Этапы: ${D.stages.map(esc).join(' → ')}.</span><span>Конверсия считается только между соседними этапами. Пустые значения не заменяются нулём.</span></div></div>
+     <div class="panel"><h3>Причины потерь</h3><div class="empty"><b>Нет данных</b><span>Нужен справочник причин отказа в CRM. Заполняет менеджер при закрытии заявки.</span></div></div></div>`;
+    $out.innerHTML = html + gapsTable(st.dir); return;
+  }
+
+  const c=counts(st.dir,src), sp=spend(st.dir,src);
+  const paidLeads = (src==='all'||src==='paid')&&DEMO[st.dir].paid ? months().reduce((a,m)=>a+DEMO[st.dir].paid[m][0],0):0;
+  const paidQual = (src==='all'||src==='paid')&&DEMO[st.dir].paid ? months().reduce((a,m)=>a+DEMO[st.dir].paid[m][1],0):0;
+  const f=frt(st.dir,src);
+  const hasAds = sp>0;
+  html+=`<div class="kpis">
+    ${kpi('Заявки',fmt(c[0]),'','demo')}
+    ${kpi('Квалифицированные',fmt(c[1]),'от заявок: '+pct(c[1],c[0]),'demo')}
+    ${kpi(esc(D.stages[D.next]),fmt(c[D.next]),'от квалиф.: '+pct(c[D.next],c[1]),'demo')}
+    ${kpi('Сделки: '+esc(D.dealName),fmt(c[D.deal]),'от заявок: '+pct(c[D.deal],c[0]),'demo')}
+    ${hasAds?kpi('Расход рекламы, AED',fmt(sp),'только платная когорта','demo'):kpi('Расход рекламы','Не применимо',st.dir==='vip'?'в этом срезе нет платной когорты':'закупка трафика не запускается','na')}
+    ${hasAds&&paidLeads?kpi('CPL, AED',fmt(sp/paidLeads),'расход / '+fmt(paidLeads)+' платных заявок','demo'):kpi('CPL','Не применимо','нет знаменателя','na')}
+    ${hasAds&&paidQual?kpi('Стоимость квалиф. заявки, AED',fmt(sp/paidQual),'расход / '+fmt(paidQual)+' квалиф. платных','demo'):kpi('Стоимость квалиф. заявки','Не применимо','нет знаменателя','na')}
+    ${kpi('Срок первого ответа, ч',f==null?'—':f.toFixed(1).replace('.',','),'медиана, взвешенная по заявкам','demo')}
+  </div>`;
+
+  // funnel
+  const max=c[0]||1;
+  let fun='';
+  D.stages.forEach((s,i)=>{
+    if(i===D.money) fun+=`<div class="split-line">Деньги банка ≠ деньги компании: выдача фиксируется отдельно от поступления комиссии</div>`;
+    const cls = i===D.money?' vip money':(D.vip&&i===D.deal?' vip':'');
+    fun+=`<div class="frow${cls}"><span class="nm">${esc(s)}</span><span class="track"><span class="fill" style="display:block;width:${c[i]/max*100}%"></span></span><span class="ct">${fmt(c[i])}</span></div>`;
+    if(i<D.stages.length-1){ const r=c[i]>0?c[i+1]/c[i]:null; fun+=`<span class="conv${r!=null&&r<.35?' low':''}">↓ ${r==null?'—':Math.round(r*100)+'%'} в следующий этап</span>`; }
+  });
+  const loss = LOSS[st.dir]; const lmax=Math.max(...loss.map(l=>l[1]));
+  html+=`<div class="dash-grid"><div class="panel"><h3>Воронка: ${esc(D.name)} <span class="chip c-demo">Демо</span></h3><div class="funnel">${fun}</div>
+   <p class="muted" style="font-size:.8rem;margin-top:10px">Конверсия только между соседними этапами этого направления.${D.vip&&months().some(m=>m>0)?' Платные когорты месяцев 2–3 ещё не созрели: выдачи и комиссии могут прийти позже.':''}</p></div>
+   <div class="panel"><h3>Причины потерь <span class="chip c-demo">Демо</span></h3><div class="bars">${loss.map(l=>`<div class="brow"><span>${esc(l[0])}</span><span class="num" style="text-align:right">${l[1]}</span><span class="track"><i style="width:${l[1]/lmax*100}%"></i></span></div>`).join('')}</div>
+   <p class="muted" style="font-size:.8rem;margin-top:10px">За все 90 дней, все источники.</p></div></div>`;
+
+  // source split
+  if(src==='all'){
+    html+=`<div class="panel mt"><h3>Разбивка по источникам <span class="chip c-demo">Демо</span></h3><div class="tbl"><table><thead><tr><th>Источник</th><th class="n">Заявки</th><th class="n">Квалиф.</th><th class="n">${esc(D.stages[D.next])}</th><th class="n">${esc(D.dealName)}</th>${D.money?'<th class="n">Комиссия получена</th>':''}<th class="n">Срок ответа, ч</th></tr></thead><tbody>
+    ${D.sources.map(s=>{const cc=counts(st.dir,s); if(!cc[0]&&s==='paid') return `<tr class="paid"><td>${SRC[s]}</td><td class="n" colspan="${D.money?6:5}" style="text-align:left;color:var(--muted)">в выбранном периоде платного трафика нет</td></tr>`; const ff=frt(st.dir,s); return `<tr${s==='paid'?' class="paid"':''}><td>${SRC[s]}</td><td class="n">${fmt(cc[0])}</td><td class="n">${fmt(cc[1])}</td><td class="n">${fmt(cc[D.next])}</td><td class="n">${fmt(cc[D.deal])}</td>${D.money?`<td class="n">${fmt(cc[D.money])}</td>`:''}<td class="n">${ff==null?'—':ff.toFixed(1).replace('.',',')}</td></tr>`;}).join('')}
+    </tbody></table></div><p class="muted" style="font-size:.8rem;margin-top:8px">Органика, агенты, рекомендации и платная когорта считаются раздельно. Клиент, уже бывший в CRM, в платную когорту не попадает без согласованного правила.</p></div>`;
+  }
+  // VIP cohorts
+  if(D.vip){
+    const ages=[75,45,15];
+    let rows='';
+    [0,1,2].forEach(m=>['organic','paid'].forEach(s=>{ const a=DEMO.vip[s][m]; if(!a[0]) return; const mature = ages[m]>=60;
+      rows+=`<tr${s==='paid'?' class="paid"':''}><td>Месяц ${m+1}</td><td>${SRC[s]}</td><td class="n">${a[0]}</td><td class="n">${a[1]}</td><td class="n">${a[2]}</td><td class="n">${a[3]}</td><td class="n">${a[5]}</td><td class="n">${a[6]}</td><td class="n">${ages[m]}</td><td>${mature?'созрела':'<span class="nd">не созрела</span>'}</td></tr>`; }));
+    html+=`<div class="panel mt"><h3>Когорты VIP: органика против платной <span class="chip c-demo">Демо</span></h3><div class="tbl"><table><thead><tr><th>Когорта</th><th>Источник</th><th class="n">Заявки</th><th class="n">Квалиф.</th><th class="n">Документы</th><th class="n">Подача</th><th class="n">Выдано банком</th><th class="n">Комиссия получена</th><th class="n">Дней с заявки</th><th>Статус</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="muted" style="font-size:.8rem;margin-top:8px">Порог зрелости в демо — 60 дней; реальный срок задаётся по фактическому времени до выдачи. Суммы выдачи и комиссии вносятся только как факт по сделке.</p></div>`;
+  }
+  $out.innerHTML = html + gapsTable(st.dir);
+}
+function render(){
+  try{localStorage.setItem('cmo-dash',JSON.stringify(st));}catch(e){}
+  fillSources();
+  if(st.dir==='all') renderSummary(); else renderDir();
+}
+$dir.addEventListener('change',()=>{st.dir=$dir.value;render();});
+$per.addEventListener('change',()=>{st.per=$per.value;render();});
+$src.addEventListener('change',()=>{st.src=$src.value;render();});
+$demo.addEventListener('click',()=>{st.demo=!st.demo;$demo.setAttribute('aria-pressed',st.demo);render();});
+render();
+
+/* ---------- decisions ---------- */
+const BASE=[
+ {type:'check',dir:'VIP Mortgage',change:'Первый ответ на платные заявки дольше, чем на органику',why:'Гипотеза: заявки приходят вечером, дежурного менеджера нет',what:'Неделю фиксировать время заявки и ответа по сменам',owner:'Ипотечный руководитель',due:'к следующему разбору'},
+ {type:'grow',dir:'VIP Mortgage',change:'Платные заявки доходят до разбора документов по критериям теста',why:'Качество и скорость обработки в пределах согласованных порогов',what:'Предложить партнёрам подключить второй транш',owner:'CMO, утверждают партнёры',due:'после проверки транша 1'},
+ {type:'stop',dir:'VIP Mortgage',change:'Одна аудитория даёт много заявок, не проходящих по профилю банка',why:'Таргетинг не совпадает с профилем клиента VIP',what:'Отключить аудиторию, бюджет перенести в рамках лимита',owner:'CMO',due:'в день разбора'},
+ {type:'check',dir:'Dubai Real Estate',change:'У трети заявок не указан источник',why:'Поле «источник» не обязательное в CRM',what:'Сделать поле обязательным, проверить через неделю',owner:'Сейлз-директор',due:'1 неделя'}
+];
+let extra=[]; try{extra=JSON.parse(localStorage.getItem('cmo-dec')||'[]');}catch(e){}
+let df='all';
+const VL={grow:'Увеличить',check:'Проверить',stop:'Остановить'};
+function renderCards(){
+  const all=BASE.map(x=>Object.assign({ex:1},x)).concat(extra);
+  document.getElementById('cards').innerHTML = all.filter(x=>df==='all'||x.type===df).map(x=>`
+   <article class="dcard ${x.type}"><div class="top"><span class="verdict">${VL[x.type]}</span><span>${x.ex?'<span class="chip c-plain">Пример формата</span>':'<span class="chip c-said">Запись разбора</span>'} <span class="chip c-plain">${esc(x.dir)}</span></span></div>
+   <dl><dt>Изменение</dt><dd>${esc(x.change)}</dd><dt>Причина</dt><dd>${esc(x.why)}</dd><dt>Решение</dt><dd>${esc(x.what)}</dd><dt>Ответственный</dt><dd>${esc(x.owner)}</dd><dt>Срок</dt><dd>${esc(x.due||'—')}</dd></dl></article>`).join('') || '<div class="empty">В этой категории записей нет.</div>';
+  document.querySelectorAll('#dfilters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===df));
+}
+document.querySelectorAll('#dfilters button').forEach(b=>b.addEventListener('click',()=>{df=b.dataset.f;renderCards();}));
+document.getElementById('dform').addEventListener('submit',e=>{e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  extra.push({type:v('d-type'),dir:v('d-dir'),change:v('d-change'),why:v('d-why'),what:v('d-what'),owner:v('d-owner'),due:v('d-due')});
+  try{localStorage.setItem('cmo-dec',JSON.stringify(extra));}catch(err){}
+  e.target.reset(); df='all'; renderCards();
+});
+renderCards();
+})();
+</script>
